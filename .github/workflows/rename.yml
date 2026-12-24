@@ -1,0 +1,16 @@
+name: Rename to index
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in *-demo-website.html; do git mv "$f" index.html; done
+          git rm .github/workflows/rename.yml
+          git commit -m "Rename demo file to index.html"
+          git push
